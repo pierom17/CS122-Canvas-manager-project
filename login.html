@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <h1>CanvasManager</h1>
+            <p style="opacity: 0.9;">Python + Flask Task Manager</p>
+        </div>
+
+        <div class="login-body">
+            
+            <div class="toggle-container">
+                <button onclick="toggleForm('login')" id="loginBtn" class="toggle-btn active">Log In</button>
+                <button onclick="toggleForm('signup')" id="signupBtn" class="toggle-btn">Sign Up</button>
+            </div>
+
+            <form method="POST" action="{{ url_for('login') }}">
+                <input type="hidden" name="action" id="formAction" value="login">
+
+                <div id="nameField" class="hidden form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="input">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required class="input">
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required class="input">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleForm(type) {
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const nameField = document.getElementById('nameField');
+        const formAction = document.getElementById('formAction');
+
+        if (type === 'signup') {
+            loginBtn.classList.remove('active');
+            signupBtn.classList.add('active');
+            nameField.classList.remove('hidden');
+            formAction.value = 'signup';
+        } else {
+            loginBtn.classList.add('active');
+            signupBtn.classList.remove('active');
+            nameField.classList.add('hidden');
+            formAction.value = 'login';
+        }
+    }
+</script>
+{% endblock %}
