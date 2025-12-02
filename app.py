@@ -8,8 +8,7 @@ import os
 app = Flask(__name__)
 app.secret_key = "key"
 
-# Login
-login_page = LoginPage()
+login_page = LoginManager()
 login_page.init_app(app)
 login_page.login_view = "login"
 
@@ -20,14 +19,10 @@ def load_user(user_id):
     session.close()
     return user
 
-# Initialize DB
 init_db()
 
-# --- Helpers ---
 def get_db():
     return SessionLocal()
-
-# --- Routes ---
 
 @app.route('/')
 def index():
@@ -40,7 +35,7 @@ def login():
     if request.method == 'POST':
         email = request.form.get('email')
         password = request.form.get('password')
-        action = request.form.get('action') # 'login' or 'signup'
+        action = request.form.get('action') # login or signup
         
         session = get_db()
         
@@ -50,7 +45,7 @@ def login():
                 flash('Email already exists.', 'error')
             else:
                 hashed_pw = generate_password_hash(password, method='scrypt')
-                new_user = User(email=email, password_hash=hashed_pw, name=name)
+                new_user = User(email=email, password=hashed_pw, name=name)
                 session.add(new_user)
                 session.commit()
                 login_user(new_user)
@@ -58,7 +53,7 @@ def login():
                 
         else: # login
             user = session.query(User).filter_by(email=email).first()
-            if user and check_password_hash(user.password_hash, password):
+            if user and check_password_hash(user.password, password):
                 login_user(user)
                 return redirect(url_for('dashboard'))
             else:

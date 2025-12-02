@@ -7,15 +7,14 @@
         <div class="title">
             <span>Canvas Task Manager</span>
         </div>
-        <div class="nav-links">
-            <span>{{ user.name or user.email }}</span>
+        <div class="nav-text">
+            <span>{{ user.name }}</span>
             <a href="{{ url_for('logout') }}">Logout</a>
         </div>
     </div>
 </nav>
 
-<main class="container" style="padding-top: 1.5rem; padding-bottom: 1.5rem;">
-    
+<main class="container" style="padding: 1.5rem">
     
     <div class="card">
         <h2 class="section-title">Create Task</h2>
@@ -44,10 +43,8 @@
         </form>
     </div>
 
-    <!-- Task Lists Grid -->
     <div class="dashboard-grid">
-        
-        
+  
         <div>
             <h2 class="section-title">To Do ({{ active_tasks|length }})</h2>
             {% if not active_tasks %}
@@ -58,12 +55,12 @@
                 {% for task in active_tasks %}
                 <div class="task-item">
                     <a href="{{ url_for('toggle_task', task_id=task.id) }}" class="task-checkbox">
-                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor"></circle></svg>
+                        <img src="{{ url_for('static', filename='check.png') }}" class="icon">
                     </a>
                     <div class="task-content">
                         <div class="task-header">
                             <span class="task-title">{{ task.title }}</span>
-                            <span class="priority.{{ task.importance }}">
+                            <span class="priority {{ task.importance }}">
                                 {{ task.importance }}
                             </span>
                         </div>
@@ -75,20 +72,19 @@
                         {% endif %}
                     </div>
                     <a href="{{ url_for('delete_task', task_id=task.id) }}" class="task-delete">
-                        <svg class="icon" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        <img src="{{ url_for('static', filename='delete.png') }}" class="icon">
                     </a>
                 </div>
                 {% endfor %}
             {% endif %}
         </div>
-
-        <!-- Completed Tasks -->
+ 
         <div>
-            <h2 class="section-title" style="opacity: 0.75;">Completed</h2>
+            <h2 class="section-title">Completed</h2>
             {% for task in completed_tasks %}
             <div class="task-item task-completed">
-                <a href="{{ url_for('toggle_task', task_id=task.id) }}" class="task-checkbox">
-                    <svg class="icon" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <a href="{{ url_for('toggle_task', task_id=task.id) }}" class="task-done">
+                    <img src="{{ url_for('static', filename='check.png') }}" class="icon">
                 </a>
                 <div class="task-content">
                     <span class="task-title">{{ task.title }}</span>

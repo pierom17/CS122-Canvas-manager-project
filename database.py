@@ -2,8 +2,7 @@ from sqlalchemy import create_engine, Column, Integer, String, Boolean, DateTime
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from flask_login import UserMixin
 
-# SQLite database file - Renamed to canvasmanager.db
-DATABASE_URL = "sqlite:///canvasmanager.db"
+DATABASE_URL = "sqlite:///appdata.db"
 
 engine = create_engine(DATABASE_URL, echo=False, connect_args={"check_same_thread": False})
 Base = declarative_base()
@@ -14,10 +13,9 @@ class User(UserMixin, Base):
     
     id = Column(Integer, primary_key=True, autoincrement=True)
     email = Column(String(100), unique=True, nullable=False)
-    password_hash = Column(String(200), nullable=False)
+    password = Column(String(200), nullable=False)
     name = Column(String(100))
     
-    # Relationship to tasks
     tasks = relationship("Task", back_populates="user", cascade="all, delete-orphan")
 
 class Task(Base):
@@ -30,10 +28,8 @@ class Task(Base):
     due_date = Column(DateTime, nullable=True)
     completed = Column(Boolean, default=False)
     
-    # Foreign Key
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     user = relationship("User", back_populates="tasks")
 
-# Create tables
 def init_db():
     Base.metadata.create_all(engine)
